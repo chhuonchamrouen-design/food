@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Your Profile</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Profilepage.css">
+</head>
+<body>
+<!-- IMPORTANT: Profile navigation provides links to all account-related features. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link" aria-label="View cart">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+<!-- IMPORTANT: Profile content is populated from the active account session. -->
+<main class="profile-page container">
+  <p class="profile-loading" id="profile-loading">Loading your profile...</p>
+  <section class="profile-card" id="profile-content" aria-labelledby="profile-heading" hidden>
+    <p class="profile-kicker">YOUR YUMMY KH ACCOUNT</p>
+    <div class="profile-heading">
+      <div class="profile-image" id="profile-image" aria-hidden="true">👤</div>
+      <div>
+        <h1 id="profile-heading">Welcome, <span id="profile-name"></span></h1>
+        <p class="profile-email" id="profile-email"></p>
+      </div>
+    </div>
+
+    <section class="account-details" aria-labelledby="account-details-heading">
+      <div class="account-details-heading">
+        <h2 id="account-details-heading">Account details</h2>
+        <button class="btn btn-outline profile-edit-toggle" id="edit-profile-button" type="button">Edit profile</button>
+      </div>
+      <dl>
+        <div>
+          <dt>Name</dt>
+          <dd id="profile-detail-name"></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd id="profile-detail-email"></dd>
+        </div>
+        <div>
+          <dt>Role</dt>
+          <dd id="profile-detail-role"></dd>
+        </div>
+      </dl>
+      <form class="profile-edit-form" id="profile-edit-form" hidden>
+        <label for="profile-edit-name">Display name</label>
+        <input id="profile-edit-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required>
+        <div class="profile-edit-actions">
+          <button class="btn btn-outline" id="cancel-profile-edit" type="button">Cancel</button>
+          <button class="btn" id="save-profile-edit" type="submit">Save changes</button>
+        </div>
+      </form>
+      <p class="profile-edit-message" id="profile-edit-message" role="status" aria-live="polite"></p>
+      <p class="profile-error" id="profile-edit-error" role="alert" aria-live="polite"></p>
+    </section>
+
+    <section class="profile-shortcuts" aria-labelledby="profile-shortcuts-heading">
+      <h2 id="profile-shortcuts-heading">Your Yummy KH</h2>
+      <div class="profile-shortcut-grid">
+        <a class="profile-shortcut" href="Favoritepage.html">
+          <span class="profile-shortcut-icon" aria-hidden="true">♡</span>
+          <span><strong>Favorites</strong><small>View your saved dishes</small></span>
+          <span class="profile-shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="profile-shortcut" href="Cartpage.html">
+          <span class="profile-shortcut-icon" aria-hidden="true">🛒</span>
+          <span><strong>Your cart</strong><small>Review your order items</small></span>
+          <span class="profile-shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="profile-shortcut" href="Orderpage.html">
+          <span class="profile-shortcut-icon" aria-hidden="true">📦</span>
+          <span><strong>My orders</strong><small>View your order history</small></span>
+          <span class="profile-shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="profile-shortcut" href="Mainpage.html#popular">
+          <span class="profile-shortcut-icon" aria-hidden="true">🍽</span>
+          <span><strong>Explore menu</strong><small>Find something delicious</small></span>
+          <span class="profile-shortcut-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+    
+    <!-- IMPORTANT: Logout clears the current Yummy KH session. -->
+    <p class="profile-error" id="profile-error" role="alert" aria-live="polite"></p>
+    <button class="btn profile-logout" type="button" id="logout-button">Log out</button>
+  </section>
+</main>
+<footer class="profile-footer">
+  <div class="profile-footer-content">
+    <div>
+      <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+      <p>Fresh ingredients. Delicious flavors. Delivered with love.</p>
+    </div>
+    <nav class="profile-footer-links" aria-label="Footer navigation">
+      <a href="Mainpage.html">Home</a>
+      <a href="Mainpage.html#popular">Menu</a>
+      <a href="Favoritepage.html">Favorites</a>
+      <a href="Cartpage.html">Cart</a>
+    </nav>
+  </div>
+  <p class="profile-footer-copy">&copy; Yummy KH. All rights reserved.</p>
+</footer>
+<script src="../../javascript/main.js"></script>
+</body>
+</html>

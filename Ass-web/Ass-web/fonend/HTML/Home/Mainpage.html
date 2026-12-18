@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Home</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Mainhomepage.css">
+</head>
+<body>
+<!-- IMPORTANT: Main navigation and shared cart/favorite/profile links stay at the top. -->
+<nav class="navbar home-navbar foodstop-navbar" data-menu-open="false">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <button
+    class="home-nav-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="home-navigation"
+  >
+    <span aria-hidden="true">☰</span> Menu
+  </button>
+  <div class="home-nav-panel" id="home-navigation">
+    <div class="nav-links">
+      <a href="Mainpage.html" class="active">Home</a>
+      <a href="#popular">Menu</a>
+      <a href="#offers">Offers</a>
+      <a href="Orderpage.html">My Orders</a>
+    </div>
+    <input
+      class="search"
+      id="dish-search"
+      type="search"
+      placeholder="Search food, dishes..."
+      aria-label="Search food and dishes"
+    >
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">
+      ♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span>
+    </a>
+    <a href="Cartpage.html" class="cart-link" aria-label="View cart">🛒</a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile">👤</a>
+  </div>
+</nav>
+<!-- IMPORTANT: Dish carousel controls and its featured image are handled by main.js. -->
+<section class="foodstop-hero">
+  <div class="foodstop-copy">
+    <p class="foodstop-eyebrow">FRESH FOOD, BETTER MOOD</p>
+    <h1>Delicious.<br><span>One stop destination</span></h1>
+    <p>Order delicious food or reserve a table from the comfort of your home.</p>
+    <div class="foodstop-actions">
+      <a class="btn btn-outline" href="#offers">Book a table</a>
+      <a class="btn" href="#popular">Order now!</a>
+    </div>
+    <p class="foodstop-tagline">One stop, Many routes</p>
+  </div>
+  <div class="foodstop-stage">
+    <div class="food-wheel" id="food-wheel" aria-label="Choose a dish"></div>
+    <img
+      class="foodstop-main-dish"
+      id="food-main-image"
+      src="../../../asset/khmerpic/khmerpic/beffloklak.jpg"
+      alt="Beef Lok Lak"
+    >
+    <div class="foodstop-controls">
+      <button type="button" id="food-prev" aria-label="Previous dish">‹</button>
+      <span id="food-dish-name">Healthy Salads</span>
+      <button type="button" id="food-next" aria-label="Next dish">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- IMPORTANT: Category values must match each dish card's data-category attribute. -->
+<section class="categories">
+  <button class="cat active" data-category="all">All</button>
+  <button class="cat" data-category="khmer"> Khmer</button>
+  <button class="cat" data-category="japanese"> Japanese</button>
+  <button class="cat" data-category="chinese"> Chinese</button>
+  <button class="cat" data-category="korean"> Korean</button>
+  <button class="cat" data-category="drink">🥤 Drinks</button>
+</section>
+
+<section class="container" id="popular">
+  <div class="section-head">
+    <h2>Popular Dishes</h2>
+    <a href="#" class="see-all">See All →</a>
+  </div>
+
+  <!-- IMPORTANT: These cards provide the data used by search, favorites, and the cart. -->
+  <div class="dish-grid">
+    <div class="dish card" data-category="khmer" data-name="Terk Kreoung">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/khmerpic/Terk%20Kreoung.jpg" alt="Terk Kreoung">
+      <h3>Terk Kreoung</h3>
+      <p class="rating">★ 4.8 <span class="muted">(1.2k)</span></p>
+      <div class="dish-bottom"><span class="price">$4.99</span>
+        <button class="btn" data-add data-id="terk-kreoung" data-name="Terk Kreoung" data-price="4.99" data-img="../../../asset/khmerpic/khmerpic/Terk%20Kreoung.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="khmer" data-name="Kuy Teav">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/khmerpic/kuytev.jpg" alt="Kuy Teav">
+      <h3>Kuy Teav</h3>
+      <p class="rating">★ 4.7 <span class="muted">(980)</span></p>
+      <div class="dish-bottom"><span class="price">$3.99</span><button class="btn" data-add data-id="kuy-teav" data-name="Kuy Teav" data-price="3.99" data-img="../../../asset/khmerpic/khmerpic/kuytev.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="khmer" data-name="Beef Lok Lak">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/khmerpic/beffloklak.jpg" alt="Beef Lok Lak">
+      <h3>Beef Lok Lak</h3>
+      <p class="rating">★ 4.9 <span class="muted">(1.5k)</span></p>
+      <div class="dish-bottom"><span class="price">$5.99</span><button class="btn" data-add data-id="beef-lok-lak" data-name="Beef Lok Lak" data-price="5.99" data-img="../../../asset/khmerpic/khmerpic/beffloklak.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="khmer" data-name="Fish Amok">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/khmerpic/ahmok.jpg" alt="Fish Amok">
+      <h3>Fish Amok</h3>
+      <p class="rating">★ 4.8 <span class="muted">(1.1k)</span></p>
+      <div class="dish-bottom"><span class="price">$5.49</span><button class="btn" data-add data-id="fish-amok" data-name="Fish Amok" data-price="5.49" data-img="../../../asset/khmerpic/khmerpic/ahmok.jpg">+ Add</button></div>
+    </div>
+
+    <!-- Japanese dishes -->
+    <div class="dish card" data-category="japanese" data-name="Udon">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/japenpic/Udon.jpg" alt="Udon">
+      <h3>Udon</h3>
+      <p class="rating">★ 4.7 <span class="muted">(860)</span></p>
+      <div class="dish-bottom"><span class="price">$5.99</span><button class="btn" data-add data-id="udon" data-name="Udon" data-price="5.99" data-img="../../../asset/khmerpic/japenpic/Udon.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="japanese" data-name="Tempura">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/japenpic/Tempura.jpg" alt="Tempura">
+      <h3>Tempura</h3>
+      <p class="rating">★ 4.8 <span class="muted">(1.3k)</span></p>
+      <div class="dish-bottom"><span class="price">$6.49</span><button class="btn" data-add data-id="tempura" data-name="Tempura" data-price="6.49" data-img="../../../asset/khmerpic/japenpic/Tempura.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="japanese" data-name="Takoyaki">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/japenpic/Takoyaki.jpg" alt="Takoyaki">
+      <h3>Takoyaki</h3>
+      <p class="rating">★ 4.6 <span class="muted">(740)</span></p>
+      <div class="dish-bottom"><span class="price">$4.99</span><button class="btn" data-add data-id="takoyaki" data-name="Takoyaki" data-price="4.99" data-img="../../../asset/khmerpic/japenpic/Takoyaki.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="japanese" data-name="Sushi">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/japenpic/shusi.jpg" alt="Sushi">
+      <h3>Sushi</h3>
+      <p class="rating">★ 4.9 <span class="muted">(2.1k)</span></p>
+      <div class="dish-bottom"><span class="price">$7.99</span><button class="btn" data-add data-id="sushi" data-name="Sushi" data-price="7.99" data-img="../../../asset/khmerpic/japenpic/shusi.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="japanese" data-name="Ramen">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/japenpic/Ramen.jpg" alt="Ramen">
+      <h3>Ramen</h3>
+      <p class="rating">★ 4.8 <span class="muted">(1.7k)</span></p>
+      <div class="dish-bottom"><span class="price">$6.99</span><button class="btn" data-add data-id="ramen" data-name="Ramen" data-price="6.99" data-img="../../../asset/khmerpic/japenpic/Ramen.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="japanese" data-name="Chicken Katsu">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/japenpic/Chicken%20Katsu.jpg" alt="Chicken Katsu">
+      <h3>Chicken Katsu</h3>
+      <p class="rating">★ 4.  7 <span class="muted">(920)</span></p>
+      <div class="dish-bottom"><span class="price">$6.49</span><button class="btn" data-add data-id="chicken-katsu" data-name="Chicken Katsu" data-price="6.49" data-img="../../../asset/khmerpic/japenpic/Chicken%20Katsu.jpg">+ Add</button></div>
+    </div>
+
+    <!-- Chinese dishes -->
+    <div class="dish card" data-category="chinese" data-name="Dumplings">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/chinepic/Dumplings.jpg" alt="Dumplings">
+      <h3>Dumplings</h3>
+      <p class="rating">★ 4.8 <span class="muted">(1.4k)</span></p>
+      <div class="dish-bottom"><span class="price">$5.49</span><button class="btn" data-add data-id="dumplings" data-name="Dumplings" data-price="5.49" data-img="../../../asset/khmerpic/chinepic/Dumplings.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="chinese" data-name="Spring Rolls">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/chinepic/Spring%20Rolls.jpeg" alt="Spring Rolls">
+      <h3>Spring Rolls</h3>
+      <p class="rating">★ 4.7 <span class="muted">(860)</span></p>
+      <div class="dish-bottom"><span class="price">$3.99</span><button class="btn" data-add data-id="spring-rolls" data-name="Spring Rolls" data-price="3.99" data-img="../../../asset/khmerpic/chinepic/Spring%20Rolls.jpeg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="chinese" data-name="Peking Duck">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/chinepic/Peking%20Duck.jpg" alt="Peking Duck">
+      <h3>Peking Duck</h3>
+      <p class="rating">★ 4.9 <span class="muted">(1.1k)</span></p>
+      <div class="dish-bottom"><span class="price">$12.99</span><button class="btn" data-add data-id="peking-duck" data-name="Peking Duck" data-price="12.99" data-img="../../../asset/khmerpic/chinepic/Peking%20Duck.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="chinese" data-name="Chinese Noodles">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/chinepic/Noodles.jpg" alt="Chinese Noodles">
+      <h3>Chinese Noodles</h3>
+      <p class="rating">★ 4.6 <span class="muted">(790)</span></p>
+      <div class="dish-bottom"><span class="price">$5.49</span><button class="btn" data-add data-id="chinese-noodles" data-name="Chinese Noodles" data-price="5.49" data-img="../../../asset/khmerpic/chinepic/Noodles.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="chinese" data-name="Mapo Tofu">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/chinepic/Mapo%20Tofu.jpeg" alt="Mapo Tofu">
+      <h3>Mapo Tofu</h3>
+      <p class="rating">★ 4.8 <span class="muted">(930)</span></p>
+      <div class="dish-bottom"><span class="price">$6.49</span><button class="btn" data-add data-id="mapo-tofu" data-name="Mapo Tofu" data-price="6.49" data-img="../../../asset/khmerpic/chinepic/Mapo%20Tofu.jpeg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="chinese" data-name="Chow Mein">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/chinepic/Chow%20Mein.jpg" alt="Chow Mein">
+      <h3>Chow Mein</h3>
+      <p class="rating">★ 4.8 <span class="muted">(1.0k)</span></p>
+      <div class="dish-bottom"><span class="price">$5.99</span><button class="btn" data-add data-id="chow-mein" data-name="Chow Mein" data-price="5.99" data-img="../../../asset/khmerpic/chinepic/Chow%20Mein.jpg">+ Add</button></div>
+    </div>
+
+
+    <!-- Korean dishes -->
+    <div class="dish card" data-category="korean" data-name="Tteokbokki">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/koreapic/tokboki.jpg" alt="Tteokbokki">
+      <h3>Tteokbokki</h3>
+      <p class="rating">★ 4.7 <span class="muted">(1.0k)</span></p>
+      <div class="dish-bottom"><span class="price">$5.99</span><button class="btn" data-add data-id="tteokbokki" data-name="Tteokbokki" data-price="5.99" data-img="../../../asset/khmerpic/koreapic/tokboki.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="korean" data-name="Kimbap">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/koreapic/kimbap.jpg" alt="Kimbap">
+      <h3>Kimbap</h3>
+      <p class="rating">★ 4.8 <span class="muted">(1.2k)</span></p>
+      <div class="dish-bottom"><span class="price">$5.49</span><button class="btn" data-add data-id="kimbap" data-name="Kimbap" data-price="5.49" data-img="../../../asset/khmerpic/koreapic/kimbap.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="korean" data-name="Hobakjuk">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/koreapic/hobakjok.jpg" alt="Hobakjuk Korean pumpkin porridge">
+      <h3>Hobakjuk</h3>
+      <p class="rating">★ 4.7 <span class="muted">(480)</span></p>
+      <div class="dish-bottom"><span class="price">$3.99</span><button class="btn" data-add data-id="hobakjuk" data-name="Hobakjuk" data-price="3.99" data-img="../../../asset/khmerpic/koreapic/hobakjok.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="korean" data-name="Gamjatang">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/khmerpic/koreapic/gamjatang.jpg" alt="Gamjatang Korean pork bone soup">
+      <h3>Gamjatang</h3>
+      <p class="rating">★ 4.8 <span class="muted">(610)</span></p>
+      <div class="dish-bottom"><span class="price">$6.99</span><button class="btn" data-add data-id="gamjatang" data-name="Gamjatang" data-price="6.99" data-img="../../../asset/khmerpic/koreapic/gamjatang.jpg">+ Add</button></div>
+    </div>
+
+    <!-- Drink dishes -->
+    <div class="dish card" data-category="drink" data-name="Classic Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/lemonade.jpg" alt="Classic Lemonade">
+      <h3>Classic Lemonade</h3>
+      <p class="rating">★ 4.8 <span class="muted">(640)</span></p>
+      <div class="dish-bottom"><span class="price">$2.49</span><button class="btn" data-add data-id="classic-lemonade" data-name="Classic Lemonade" data-price="2.49" data-img="../../../asset/drink/lemonade.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="drink" data-name="Watermelon Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/waterlemon%20lemonade.jpg" alt="Watermelon Lemonade">
+      <h3>Watermelon Lemonade</h3>
+      <p class="rating">★ 4.7 <span class="muted">(520)</span></p>
+      <div class="dish-bottom"><span class="price">$2.99</span><button class="btn" data-add data-id="watermelon-lemonade" data-name="Watermelon Lemonade" data-price="2.99" data-img="../../../asset/drink/waterlemon%20lemonade.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="drink" data-name="Raspberry Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/rasperry%20lemonade.jpg" alt="Raspberry Lemonade">
+      <h3>Raspberry Lemonade</h3>
+      <p class="rating">★ 4.8 <span class="muted">(590)</span></p>
+      <div class="dish-bottom"><span class="price">$2.99</span><button class="btn" data-add data-id="raspberry-lemonade" data-name="Raspberry Lemonade" data-price="2.99" data-img="../../../asset/drink/rasperry%20lemonade.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="drink" data-name="Peach Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/peach%20lemonade.jpg" alt="Peach Lemonade">
+      <h3>Peach Lemonade</h3>
+      <p class="rating">★ 4.8 <span class="muted">(610)</span></p>
+      <div class="dish-bottom"><span class="price">$2.99</span><button class="btn" data-add data-id="peach-lemonade" data-name="Peach Lemonade" data-price="2.99" data-img="../../../asset/drink/peach%20lemonade.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="drink" data-name="Passion Fruit Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/passion%20lemonade.jpg" alt="Passion Fruit Lemonade">
+      <h3>Passion Fruit Lemonade</h3>
+      <p class="rating">★ 4.9 <span class="muted">(720)</span></p>
+      <div class="dish-bottom"><span class="price">$2.99</span><button class="btn" data-add data-id="passion-fruit-lemonade" data-name="Passion Fruit Lemonade" data-price="2.99" data-img="../../../asset/drink/passion%20lemonade.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="drink" data-name="Mango Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/mango%20lemonade.jpg" alt="Mango Lemonade">
+      <h3>Mango Lemonade</h3>
+      <p class="rating">★ 4.9 <span class="muted">(760)</span></p>
+      <div class="dish-bottom"><span class="price">$2.99</span><button class="btn" data-add data-id="mango-lemonade" data-name="Mango Lemonade" data-price="2.99" data-img="../../../asset/drink/mango%20lemonade.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="drink" data-name="Lychee Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/lychee%20lemonade.jpg" alt="Lychee Lemonade">
+      <h3>Lychee Lemonade</h3>
+      <p class="rating">★ 4.8 <span class="muted">(680)</span></p>
+      <div class="dish-bottom"><span class="price">$2.99</span><button class="btn" data-add data-id="lychee-lemonade" data-name="Lychee Lemonade" data-price="2.99" data-img="../../../asset/drink/lychee%20lemonade.jpg">+ Add</button></div>
+    </div>
+    <div class="dish card" data-category="drink" data-name="Green Apple Lemonade">
+      <button class="favorite-toggle" type="button" data-favorite aria-label="Add to favorites" aria-pressed="false">♡</button>
+      <img src="../../../asset/drink/green%20apple%20lemonade.jpg" alt="Green Apple Lemonade">
+      <h3>Green Apple Lemonade</h3>
+      <p class="rating">★ 4.8 <span class="muted">(630)</span></p>
+      <div class="dish-bottom"><span class="price">$2.99</span><button class="btn" data-add data-id="green-apple-lemonade" data-name="Green Apple Lemonade" data-price="2.99" data-img="../../../asset/drink/green%20apple%20lemonade.jpg">+ Add</button></div>
+    </div>
+  </div>
+  <p class="no-results" id="no-results" hidden>No dishes found.</p>
+
+
+
+  <!-- IMPORTANT: Promo links use dish IDs that Detailpape.html must recognize. -->
+    <div class="promo" id="offers">
+    <div class="promo-copy">
+      <p class="promo-kicker">LIMITED-TIME JAPANESE SPECIAL</p>
+      <h3>Flat <span>28% OFF</span></h3>
+      <p>Save on two Japanese favorites. Tap the featured dish to explore the offer.</p>
+    </div>
+    <div class="promo-carousel" id="promo-carousel" role="group" aria-label="Ramen and Sushi discount slideshow" aria-roledescription="carousel">
+      <div class="promo-slides">
+        <a class="promo-slide active" id="promo-slide-ramen" href="Detailpape.html?id=ramen" data-promo-dish="ramen" aria-label="Ramen, 28% off" aria-roledescription="slide" aria-hidden="false">
+          <img src="../../../asset/khmerpic/japenpic/Ramen.jpg" alt="Ramen">
+          <span class="promo-slide-info"><strong>Ramen</strong><span>28% off · $5.03</span></span>
+        </a>
+        <a class="promo-slide" id="promo-slide-sushi" href="Detailpape.html?id=sushi" data-promo-dish="sushi" aria-label="Sushi, 28% off" aria-roledescription="slide" aria-hidden="true" tabindex="-1">
+          <img src="../../../asset/khmerpic/japenpic/shusi.jpg" alt="Sushi">
+          <span class="promo-slide-info"><strong>Sushi</strong><span>28% off · $5.75</span></span>
+        </a>
+      </div>
+      <button class="promo-arrow promo-prev" type="button" aria-label="Previous offer">‹</button>
+      <button class="promo-arrow promo-next" type="button" aria-label="Next offer">›</button>
+      <div class="promo-dots" aria-label="Choose an offer">
+        <button type="button" class="promo-dot active" data-promo-index="0" aria-label="Show Ramen offer" aria-pressed="true"></button>
+        <button type="button" class="promo-dot" data-promo-index="1" aria-label="Show Sushi offer" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPORTANT: Keep navigation destinations consistent with the rest of the site. -->
+<footer class="home-footer">
+  <div class="home-footer-content">
+    <div class="home-footer-brand">
+      <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+      <p>Fresh ingredients. Delicious flavors. Delivered with love.</p>
+    </div>
+    <nav class="home-footer-links" aria-label="Footer navigation">
+      <a href="Mainpage.html">Home</a>
+      <a href="#popular">Menu</a>
+      <a href="Favoritepage.html">Favorites</a>
+      <a href="Cartpage.html">Cart</a>
+    </nav>
+  </div>
+  <p class="home-footer-bottom">&copy; Yummy KH. All rights reserved.</p>
+</footer>
+<script src="../../javascript/main.js"></script>
+</body>
+</html>

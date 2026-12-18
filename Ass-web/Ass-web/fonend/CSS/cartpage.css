@@ -1,0 +1,43 @@
+/* Keep the footer at the bottom when the cart has only a few items. */
+.cart-page { min-height: 100vh; display: flex; flex-direction: column; }
+/* Give the item list more room than the order summary on wide screens. */
+.cart-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.cart-page .cart-layout { flex: 1; width: 100%; }
+.cart-main, .cart-side { padding: 24px; }
+.cart-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.continue { color: var(--orange); font-weight: 600; font-size: .9rem; }
+
+/* Each cart item aligns its image, name, quantity, price, and remove control in columns. */
+.cart-row {
+  display: grid; grid-template-columns: 70px 1fr 110px 70px 30px; gap: 14px;
+  align-items: center; padding: 14px 0; border-bottom: 1px solid #eee;
+}
+.cart-row img { width: 70px; height: 60px; object-fit: cover; border-radius: 10px; }
+.cart-name span { display: block; }
+.trash { background: none; border: none; cursor: pointer; font-size: 1rem; }
+
+/* Separate the final total from the itemized amounts and emphasize it. */
+.totals p { display: flex; justify-content: space-between; margin-bottom: 12px; color: #444; }
+.totals .grand { font-weight: 700; font-size: 1.1rem; color: var(--dark); border-top: 1px solid #eee; padding-top: 12px; }
+.cart-side .btn { margin-top: 12px; }
+
+/* Footer layout wraps cleanly when its brand and navigation no longer fit one row. */
+.cart-footer { margin-top: auto; padding: 28px 5% 16px; }
+.cart-footer-main {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 18px; max-width: 1200px; margin: 0 auto 22px;
+}
+.cart-footer-brand { font-size: 1.25rem; font-weight: 800; }
+.cart-footer-brand span { color: var(--orange); }
+.cart-footer-main > p { color: #bbb; }
+.cart-footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.cart-footer-links a:hover { color: var(--orange); }
+.cart-footer-copy { padding-top: 14px; border-top: 1px solid #333; color: #aaa; text-align: center; }
+
+/* Stack the cart summary beneath the item list on narrower screens. */
+@media (max-width: 800px) { .cart-layout { grid-template-columns: 1fr; } }
+/* Stack footer content on small phones for easier reading and tapping. */
+@media (max-width: 600px) {
+  .cart-footer-main { align-items: flex-start; flex-direction: column; }
+  .cart-footer-links { gap: 14px; }
+}

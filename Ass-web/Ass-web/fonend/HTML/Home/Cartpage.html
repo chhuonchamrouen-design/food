@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Cart</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/cartpage.css">
+</head>
+<body class="cart-page">
+
+<!-- IMPORTANT: Cart navigation should preserve access to menu, favorites, and profile. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link active">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<!-- IMPORTANT: Cart items are dynamic; totals and checkout depend on this rendered data. -->
+<main class="container cart-layout">
+  <div class="cart-main card">
+    <div class="cart-head">
+      <h2 id="cart-count">Your Cart (0)</h2>
+      <a href="Mainpage.html" class="continue">Continue Shopping →</a>
+    </div>
+    <div id="cart-items"></div>
+  </div>
+
+  <aside class="cart-side card">
+    <div class="totals">
+      <p><span>Subtotal</span><span id="subtotal">$0.00</span></p>
+      <p id="discount-row" hidden><span>Dish discount</span><span id="discount-total">-$0.00</span></p>
+      <p><span>Delivery Fee</span><span id="delivery">$0.00</span></p>
+      <p class="grand"><span>Total</span><span id="total">$0.00</span></p>
+    </div>
+    <a href="Checkoutpage.html" class="btn btn-block">Proceed to Checkout →</a>
+  </aside>
+</main>
+
+
+
+
+<!-- footer not importane -->
+<footer class="cart-footer">
+  <div class="cart-footer-main">
+    <a href="Mainpage.html" class="cart-footer-brand">Yummy <span>KH</span></a>
+    <p>Fresh flavors and favorite dishes, made for sharing.</p>
+    <nav class="cart-footer-links" aria-label="Footer navigation">
+      <a href="Mainpage.html">Home</a>
+      <a href="Mainpage.html#popular">Menu</a>
+      <a href="Favoritepage.html">Favorites</a>
+    </nav>
+  </div>
+  <p class="cart-footer-copy">© 2026 Yummy KH. All rights reserved.</p>
+</footer>
+<!-- call to javascript -->
+<script src="../../javascript/main.js"></script>
+<script src="../../javascript/cart.js"></script>
+</body>
+</html>

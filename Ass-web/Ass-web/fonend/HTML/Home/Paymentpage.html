@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Payment</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Paymentpage.css">
+</head>
+<body class="payment-page">
+<!-- IMPORTANT: Payment is the final checkout step after delivery details are confirmed. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<div class="container pay-layout">
+  <div class="pay-main">
+    <!-- IMPORTANT: Select a payment method before enabling order completion. -->
+    <h2>Payment Method</h2>
+    <div class="steps">
+      <div class="step done"><span>✓</span>Delivery</div>
+      <div class="step active"><span>2</span>Payment</div>
+      <div class="step"><span>3</span>Review</div>
+    </div>
+
+    <div class="methods card">
+      <label class="method">
+        <input type="radio" name="pay" value="aba">
+        <span>ABA Pay</span>
+      </label>
+      <label class="method">
+        <input type="radio" name="pay" value="cod">
+        <span>Cash on Delivery</span>
+      </label>
+    </div>
+
+    <div class="aba-qr" id="aba-qr" hidden>
+      <img class="aba-qr-image" src="../../../asset/aba-payment-qr.png" alt="ABA Pay QR code">
+    </div>
+
+    <p class="payment-error" id="payment-error" role="alert" aria-live="polite"></p>
+
+    <div class="pay-btns">
+      <button class="btn btn-outline" onclick="location.href='Checkoutpage.html'">← Back</button>
+      <button class="btn" id="pay-now" type="button">Complete Order →</button>
+    </div>
+  </div>
+
+  <aside class="card summary">
+    <h4>Order Summary</h4>
+    <div id="summary-items"></div>
+    <div class="totals">
+      <p><span>Subtotal</span><span id="subtotal">$0.00</span></p>
+      <p id="discount-row" hidden><span>Dish discount</span><span id="discount-total">-$0.00</span></p>
+      <p><span>Delivery Fee</span><span id="delivery">$0.00</span></p>
+      <p class="grand"><span>Total</span><span id="total">$0.00</span></p>
+    </div>
+  </aside>
+</div>
+
+<!-- IMPORTANT: Payment script creates or updates the order and clears the cart on success. -->
+<footer class="site-footer">
+  <div class="site-footer-content">
+    <div class="site-footer-brand">
+      <a href="Mainpage.html">Yummy <span>KH</span></a>
+      <p>Fresh ingredients. Delicious flavors. Delivered with love.</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer navigation">
+      <a href="Mainpage.html">Home</a>
+      <a href="Mainpage.html#popular">Menu</a>
+      <a href="Mainpage.html#offers">Offers</a>
+    </nav>
+  </div>
+  <p class="site-footer-bottom">&copy; Yummy KH. All rights reserved.</p>
+</footer>
+
+<script src="../../javascript/main.js"></script>
+<script src="../../javascript/cart.js"></script>
+<script>
+  const abaQr = document.getElementById("aba-qr");
+  const paymentError = document.getElementById("payment-error");
+  const payButton = document.getElementById("pay-now");
+
+  function updatePaymentMethod() {
+    const selected = document.querySelector('input[name="pay"]:checked');
+    abaQr.hidden = !selected || selected.value !== "aba";
+    document.querySelectorAll(".method").forEach(method => {
+      method.classList.toggle("active", method.contains(selected));
+    });
+    payButton.disabled = !selected;
+    payButton.textContent = !selected
+      ? "Choose a Payment Method →"
+      : selected.value === "cod"
+        ? "Place Cash on Delivery Order →"
+        : "Continue with ABA →";
+    paymentError.textContent = "";
+  }
+
+  document.querySelectorAll('input[name="pay"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+      updatePaymentMethod();
+    });
+  });
+
+  updatePaymentMethod();
+
+  function normalizeProductName(name) {
+    return typeof name === "string" ? name.trim().replace(/\s+/g, " ").toLocaleLowerCase() : "";
+  }
+
+  function mergeItemsByName(existingItems, newItems) {
+    const mergedItems = [];
+    [...existingItems, ...newItems].forEach(item => {
+      const nameKey = normalizeProductName(item.name);
+      const quantity = Number(item.qty);
+      if (!nameKey || !Number.isInteger(quantity) || quantity < 1) {
+        throw new Error("Order items are invalid.");
+      }
+      const matchingItem = mergedItems.find(
+        existingItem => normalizeProductName(existingItem.name) === nameKey
+      );
+      if (matchingItem) {
+        matchingItem.qty += quantity;
+      } else {
+        mergedItems.push({ ...item, qty: quantity });
+      }
+    });
+    return mergedItems;
+  }
+
+  payButton.addEventListener("click", () => {
+    const cart = getCart();
+    if (!cart.length) {
+      paymentError.textContent = "Your cart is empty. Add items before completing an order.";
+      return;
+    }
+    let checkout;
+    try {
+      checkout = JSON.parse(localStorage.getItem("tastehub_checkout") || "{}");
+    } catch (error) {
+      console.error("Could not read checkout details:", error);
+      paymentError.textContent = "Checkout details could not be read. Return to checkout and try again.";
+      return;
+    }
+    if (!checkout.address) {
+      paymentError.textContent = "Enter your delivery details on the checkout page before completing an order.";
+      return;
+    }
+
+    const selected = document.querySelector('input[name="pay"]:checked');
+    if (!selected) {
+      paymentError.textContent = "Choose a payment method to continue.";
+      return;
+    }
+
+    try {
+      const savedOrders = localStorage.getItem("tastehub_orders");
+      const storedOrders = savedOrders ? JSON.parse(savedOrders) : [];
+      if (!Array.isArray(storedOrders)) {
+        throw new Error("Saved order history is not valid.");
+      }
+      const orders = storedOrders.filter(order => order && order.status !== "Cancelled");
+      const incomingItems = mergeItemsByName([], cart);
+      const matchingOrderIndexes = [];
+      orders.forEach((order, index) => {
+        const hasMatchingDish = Array.isArray(order.items) && order.items.some(existingItem =>
+          incomingItems.some(
+            incomingItem => normalizeProductName(existingItem.name) === normalizeProductName(incomingItem.name)
+          )
+        );
+        if ((!order.status || order.status === "Processing") && hasMatchingDish) {
+          matchingOrderIndexes.push(index);
+        }
+      });
+      const timestamp = new Date().toISOString();
+      let order;
+      if (matchingOrderIndexes.length) {
+        const targetIndex = matchingOrderIndexes[0];
+        const matchingOrders = matchingOrderIndexes.map(index => orders[index]);
+        const existingItems = matchingOrders.reduce(
+          (items, matchingOrder) => mergeItemsByName(items, matchingOrder.items),
+          []
+        );
+        const items = mergeItemsByName(existingItems, incomingItems);
+        const existingOrder = matchingOrders[0];
+        const itemTotal = items.reduce(
+          (sum, item) => sum + getUnitPrice(item) * item.qty,
+          0
+        );
+        order = {
+          ...existingOrder,
+          items,
+          total: Number((itemTotal + 1).toFixed(2)),
+          paymentMethod: selected.value,
+          delivery: checkout,
+          updatedAt: timestamp
+        };
+        orders[targetIndex] = order;
+        for (let index = matchingOrderIndexes.length - 1; index > 0; index--) {
+          orders.splice(matchingOrderIndexes[index], 1);
+        }
+      } else {
+        const itemTotal = incomingItems.reduce(
+          (sum, item) => sum + getUnitPrice(item) * item.qty,
+          0
+        );
+        order = {
+          id: "#TH" + Math.floor(100000 + Math.random() * 900000),
+          items: incomingItems,
+          total: Number((itemTotal + 1).toFixed(2)),
+          paymentMethod: selected.value,
+          delivery: checkout,
+          date: timestamp,
+          status: "Processing"
+        };
+        orders.unshift(order);
+      }
+      localStorage.setItem("tastehub_orders", JSON.stringify(orders));
+      localStorage.setItem("tastehub_last_order", JSON.stringify(order));
+      saveCart([]);
+      localStorage.removeItem("tastehub_checkout");
+      window.location.href = "Orderpage.html";
+    } catch (error) {
+      console.error("Could not complete the order:", error);
+      paymentError.textContent = "The order could not be completed. Please try again.";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Favorites</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Mainhomepage.css">
+</head>
+<body>
+<!-- IMPORTANT: Favorites share the common navigation and cart/favorite badges. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link" aria-label="View cart">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<!-- IMPORTANT: Saved favorite cards are rendered dynamically into favorite-items. -->
+<main class="container">
+  <div class="section-head">
+    <div>
+      <h1>My Favorites</h1>
+      <p class="muted">Your saved dishes are here.</p>
+    </div>
+  </div>
+  <!-- use whith data javascript -->
+  <div class="dish-grid" id="favorite-items"></div>
+  <p class="no-results" id="favorites-empty" hidden>You have no favorite dishes yet. Add some with the heart icon.</p>
+</main>
+
+<footer class="home-footer">
+  <div class="home-footer-content">
+    <div class="home-footer-brand">
+      <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+      <p>Fresh ingredients. Delicious flavors. Delivered with love.</p>
+    </div>
+    <nav class="home-footer-links" aria-label="Footer navigation">
+      <a href="Mainpage.html">Home</a>
+      <a href="Mainpage.html#popular">Menu</a>
+      <a href="Favoritepage.html">Favorites</a>
+      <a href="Cartpage.html">Cart</a>
+    </nav>
+  </div>
+  <p class="home-footer-bottom">&copy; Yummy KH. All rights reserved.</p>
+</footer>
+
+<script src="../../javascript/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+.status {
+  text-align: center; padding: 36px 20px; margin-bottom: 30px;
+}
+.check {
+  width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%;
+  background: #22c55e; color: #fff; font-size: 2rem;
+  display: grid; place-items: center;
+}
+.status h2 { margin-bottom: 6px; }
+
+.progress {
+  display: flex; justify-content: space-between; max-width: 620px; margin: 30px auto;
+  position: relative; font-size: .85rem;
+}
+.progress::before {
+  content: ""; position: absolute; top: 15px; left: 10%; right: 10%;
+  height: 3px; background: #22c55e; z-index: 0;
+}
+.p-step { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-index: 1; flex: 1; }
+.p-step span {
+  width: 32px; height: 32px; border-radius: 50%; background: #eee;
+  display: grid; place-items: center; color: #fff; font-size: .9rem;
+}
+.p-step.done span { background: #22c55e; }
+.p-step.active span { background: var(--orange); }
+.p-step small { color: var(--muted); }
+.status.is-cancelled .check { background: #b42318; }
+
+.status-btns { display: flex; gap: 12px; justify-content: center; }
+
+.history-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.history .tabs { display: flex; gap: 18px; }
+.history .tab { background: none; border: none; padding: 6px 0; cursor: pointer; color: var(--muted); }
+.history .tab.active { color: var(--orange); border-bottom: 2px solid var(--orange); font-weight: 600; }
+
+.order-row { display: flex; align-items: center; gap: 16px; padding: 14px; margin-bottom: 12px; }
+.order-row img { width: 70px; height: 60px; border-radius: 10px; object-fit: cover; }
+.order-info { flex: 1; font-size: .9rem; }
+.order-right { text-align: right; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.chip { padding: 4px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+.chip-completed { background: #dcfce7; color: #166534; }
+.chip-processing { background: #dbeafe; color: #1e40af; }
+.chip-cancelled { background: #fee2e2; color: #991b1b; }
+.link-orange { color: var(--orange); font-size: .85rem; font-weight: 600; }
+.order-info p { margin: 4px 0; }
+.cancel-order { padding: 7px 12px; font-size: .82rem; }
+.order-history-error { min-height: 1.4em; color: #b42318; font-size: .9rem; }
+
+@media (max-width: 600px) {
+  .progress { font-size: .7rem; }
+  .order-row { flex-wrap: wrap; }
+}

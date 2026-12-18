@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Login</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Loginpage.css">
+</head>
+<body>
+
+<!-- IMPORTANT: Shared navigation links and account/cart status remain visible across the login flow. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link" aria-label="View cart">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<!-- IMPORTANT: This page contains login and registration modes, plus optional provider sign-in. -->
+<div class="login-page">
+  <section class="login-art">
+    <div class="art-content">
+      <p class="art-kicker"><span></span> GOOD FOOD, GREAT MOOD</p>
+      <h1>Make room<br>for something<br><span>delicious.</span></h1>
+      <p class="art-description">Explore flavors from Khmer, Japan, China, and Korea — all made fresh for you.</p>
+    </div>
+    <p class="art-footer">A little joy, delivered to your door.</p>
+  </section>
+
+  <main class="auth-panel">
+    <a class="back-home" href="Mainpage.html">← Back to Yummy KH</a>
+    <section class="login-box">
+      <p class="auth-kicker">YOUR TABLE IS WAITING</p>
+      <h2 id="auth-title">Welcome back</h2>
+      <p class="auth-subtitle" id="auth-subtitle">Use your Yummy KH password, or sign in with Google.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account access">
+        <button class="tab active" type="button" role="tab" aria-selected="true" data-tab="login">Log in</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="register">Create account</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="name-field" id="name-field" hidden>
+          <label class="auth-label" for="name">Your name</label>
+          <div class="field">
+            <span aria-hidden="true">♙</span>
+            <input type="text" id="name" name="name" placeholder="How should we call you?" minlength="2" maxlength="100" autocomplete="name">
+          </div>
+        </div>
+
+        <label class="auth-label" for="email">Yummy KH account email</label>
+        <div class="field">
+          <span aria-hidden="true">✉</span>
+          <input type="email" id="email" name="email" placeholder="you@example.com" maxlength="320" autocomplete="email" required>
+        </div>
+
+        <label class="auth-label" id="password-label" for="password">Yummy KH password</label>
+        <div class="field">
+          <span aria-hidden="true">⌑</span>
+          <input type="password" id="password" name="password" placeholder="Your Yummy KH password" autocomplete="current-password" required minlength="8" maxlength="128">
+          <button type="button" class="eye" id="toggle-pass" aria-label="Show password" aria-pressed="false">◉</button>
+        </div>
+        <p class="credential-hint">For Gmail, use Google sign-in below. Never enter your Google password here.</p>
+
+        <p class="error" id="error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn-block" id="submit-btn">Log in</button>
+      </form>
+
+      <div class="social-divider"><span>or continue with</span></div>
+      <div class="social-providers" aria-label="Other sign-in providers">
+        <div id="google-button-container">
+          <button class="provider-button google-fallback" type="button" disabled aria-label="Google sign-in not configured" title="Google sign-in needs OAuth setup">G</button>
+        </div>
+        <button class="provider-button facebook-provider" type="button" disabled aria-label="Facebook sign-in not configured" title="Facebook sign-in is not configured">f</button>
+        <button class="provider-button github-provider" type="button" disabled aria-label="GitHub sign-in not configured" title="GitHub sign-in is not configured">GH</button>
+      </div>
+      <p class="provider-hint" id="provider-hint">Email and password are for a Yummy KH account. Use Google to verify a Gmail account.</p>
+      <p class="auth-note"><span aria-hidden="true">✦</span> Google verifies your account securely; Yummy KH never receives your Google password.</p>
+    </section>
+  </main>
+</div>
+
+<script src="../../javascript/main.js"></script>
+<!-- IMPORTANT: Authentication logic controls mode switching, validation, sessions, and redirects. -->
+<script>
+  const tabs = document.querySelectorAll(".tab");
+  const form = document.getElementById("auth-form");
+  const submitBtn = document.getElementById("submit-btn");
+  const errorEl = document.getElementById("error");
+  const nameField = document.getElementById("name-field");
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const passwordToggle = document.getElementById("toggle-pass");
+  const googleButton = document.getElementById("google-button-container");
+  const providerHint = document.getElementById("provider-hint");
+  const authTitle = document.getElementById("auth-title");
+  const authSubtitle = document.getElementById("auth-subtitle");
+  const passwordLabel = document.getElementById("password-label");
+  let mode = "login";
+  let googleClientId = "";
+  let googleReady = false;
+  let isSubmitting = false;
+  const protectedPages = [
+    "Checkoutpage.html",
+    "Paymentpage.html",
+    "Orderpage.html",
+    "Profilepage.html"
+  ];
+  function getReturnPage() {
+    const requestedPage = new URLSearchParams(window.location.search).get("next");
+    return protectedPages.includes(requestedPage) ? requestedPage : "Mainpage.html";
+  }
+  function showError(message) {
+    if (errorEl) errorEl.textContent = message || "";
+  }
+  function showFormError(error) {
+    showError(error?.message || "Sign-in failed. Please try again.");
+  }
+  async function parseJsonSafe(response) {
+    const text = await response.text();
+    if (!text) return {};
+    try {
+      return JSON.parse(text);
+    } catch {
+      return { error: `Unexpected server response (${response.status}).` };
+    }
+  }
+
+  function loadGoogleIdentity() {
+    if (window.google?.accounts?.id) return Promise.resolve();
+    const existingScript = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+    if (existingScript) {
+      return new Promise((resolve, reject) => {
+        existingScript.addEventListener("load", resolve, { once: true });
+        existingScript.addEventListener("error", () => reject(new Error("Google sign-in could not be loaded.")), { once: true });
+      });
+    }
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("Google sign-in could not be loaded."));
+      document.head.appendChild(script);
+    });
+  }
+
+  function renderGoogleButton() {
+    if (!window.google?.accounts?.id || !googleClientId || !googleButton) return;
+    googleButton.replaceChildren();
+    window.google.accounts.id.initialize({
+      client_id: googleClientId,
+      callback: handleGoogleCredential,
+      auto_select: false,
+      context: mode === "register" ? "signup" : "signin",
+      ux_mode: "popup"
+    });
+    window.google.accounts.id.renderButton(googleButton, {
+      type: "icon",
+      theme: "outline",
+      size: "large",
+      shape: "circle",
+      text: mode === "register" ? "signup_with" : "signin_with"
+    });
+  }
+
+  async function handleGoogleCredential(response) {
+    if (!response?.credential) {
+      showError("Google did not return a sign-in credential. Please try again.");
+      return;
+    }
+
+    showError("Verifying your Google account...");
+    try {
+      const result = await fetch(`${window.TasteHubAuth.apiBase}/api/auth/google`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ credential: response.credential })
+      });
+      const data = await parseJsonSafe(result);
+      if (!result.ok) throw new Error(data.error || "Google sign-in could not be verified.");
+      if (data.user) window.TasteHubAuth.setSessionLocal(data.user);
+      window.location.replace(getReturnPage());
+    } catch (error) {
+      showFormError(error);
+    }
+  }
+
+  function setMode(newMode) {
+    mode = newMode === "register" ? "register" : "login";
+    const registering = mode === "register";
+
+    tabs.forEach(tab => {
+      const active = tab.dataset.tab === mode;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    if (nameField) nameField.hidden = !registering;
+    if (nameInput) nameInput.required = registering;
+    if (passwordInput) {
+      passwordInput.autocomplete = registering ? "new-password" : "current-password";
+      passwordInput.placeholder = registering ? "At least 8 characters" : "Your Yummy KH password";
+    }
+    if (authTitle) authTitle.textContent = registering ? "Create your account" : "Welcome back";
+    if (authSubtitle) {
+      authSubtitle.textContent = registering
+        ? "Create a Yummy KH account, or continue with Google."
+        : "Use your Yummy KH password, or sign in with Google.";
+    }
+    if (passwordLabel) {
+      passwordLabel.textContent = registering ? "Create a Yummy KH password" : "Yummy KH password";
+    }
+
+    showError("");
+    if (submitBtn && !isSubmitting) {
+      submitBtn.textContent = registering ? "Create account" : "Log in";
+    }
+    if (googleReady) renderGoogleButton();
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => setMode(tab.dataset.tab));
+    tab.addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        const tabList = Array.from(tabs);
+        const currentIndex = tabList.indexOf(tab);
+        const nextTab = tabList[(currentIndex + 1) % tabList.length];
+        nextTab?.focus();
+        if (nextTab?.dataset.tab) setMode(nextTab.dataset.tab);
+      }
+    });
+  });
+
+  const requestedMode = new URLSearchParams(window.location.search).get("mode");
+  setMode(requestedMode === "register" ? "register" : "login");
+
+  passwordToggle?.addEventListener("click", () => {
+    if (!passwordInput) return;
+    const showing = passwordInput.type === "password";
+    passwordInput.type = showing ? "text" : "password";
+    passwordToggle.setAttribute("aria-label", showing ? "Hide password" : "Show password");
+    passwordToggle.setAttribute("aria-pressed", String(showing));
+  });
+
+  [nameInput, emailInput, passwordInput].forEach(input => {
+    input?.addEventListener("input", () => {
+      if (errorEl?.textContent) showError("");
+    });
+  });
+
+  form?.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    const registering = mode === "register";
+    const name = nameInput?.value.trim() || "";
+    const email = emailInput?.value.trim() || "";
+    const password = passwordInput?.value || "";
+
+    if (registering && name.length < 2) {
+      showError("Please enter your name.");
+      nameInput?.focus();
+      return;
+    }
+    if (!email || !emailInput?.checkValidity()) {
+      showError("Please enter a valid email address.");
+      emailInput?.focus();
+      return;
+    }
+    if (password.length < 8) {
+      showError("Your password must be at least 8 characters.");
+      passwordInput?.focus();
+      return;
+    }
+
+    isSubmitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = registering ? "Creating account..." : "Signing in...";
+    }
+    showError("");
+
+    try {
+      const payload = registering ? { name, email, password } : { email, password };
+      const response = await fetch(`${window.TasteHubAuth.apiBase}/api/auth/${registering ? "register" : "login"}`, {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const result = await parseJsonSafe(response);
+
+      if (!response.ok) {
+        if (response.status === 401 && email.toLowerCase().endsWith("@gmail.com")) {
+          throw new Error("These fields use a Yummy KH password, not your Gmail password. Google sign-in needs OAuth setup.");
+        }
+        throw new Error(result.error || "Email or password could not be verified.");
+      }
+
+      if (result.user) {
+        window.TasteHubAuth.setSessionLocal(result.user);
+      }
+      window.location.replace(getReturnPage());
+    } catch (error) {
+      const isNetworkFailure =
+        error instanceof TypeError ||
+        /failed to fetch|networkerror|load failed|err_connection_refused/i.test(String(error?.message || ""));
+
+      if (isNetworkFailure) {
+        try {
+          if (registering) {
+            window.TasteHubAuth.registerLocal({ name, email, password });
+          } else {
+            window.TasteHubAuth.loginLocal({ email, password });
+          }
+          window.location.replace(getReturnPage());
+          return;
+        } catch (localError) {
+          showFormError(localError);
+        }
+      } else {
+        showFormError(error);
+      }
+
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = registering ? "Create account" : "Log in";
+      }
+    }
+  });
+
+  async function initializeLogin() {
+    if (typeof updateBadge === "function") updateBadge();
+    if (typeof updateFavoriteUI === "function") updateFavoriteUI();
+
+    try {
+      const user = await window.TasteHubAuth.getSession();
+      if (user) {
+        window.location.replace(getReturnPage());
+        return;
+      }
+
+      const response = await fetch(`${window.TasteHubAuth.apiBase}/api/config`, {
+        credentials: "include",
+        headers: { Accept: "application/json" }
+      });
+      if (!response.ok) throw new Error("Could not load sign-in providers.");
+      const config = await parseJsonSafe(response);
+
+      const fbBtn = document.querySelector(".facebook-provider");
+      const ghBtn = document.querySelector(".github-provider");
+      if (fbBtn && config.providers?.facebook) fbBtn.disabled = false;
+      if (ghBtn && config.providers?.github) ghBtn.disabled = false;
+
+      if (config.clientId && config.providers?.google) {
+        googleClientId = config.clientId;
+        await loadGoogleIdentity();
+        googleReady = true;
+        renderGoogleButton();
+        if (providerHint) {
+          providerHint.textContent = "Use Google to verify a Gmail account, or log in with your Yummy KH account.";
+        }
+      } else if (providerHint) {
+        providerHint.textContent = "Google needs a valid OAuth Web Client ID. Email/password are for a separate Yummy KH account.";
+      }
+    } catch {
+      if (providerHint) {
+        providerHint.textContent = "Local mode active: accounts and login sessions are saved in localStorage.";
+      }
+    }
+  }
+  initializeLogin();
+</script>
+</body>
+</html>

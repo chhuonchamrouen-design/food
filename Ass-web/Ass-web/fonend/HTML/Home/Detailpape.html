@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Dish Details</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Detailpage.css">
+</head>
+<body>
+<!-- IMPORTANT: Shared navigation keeps menu, favorites, cart, and profile access visible. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- IMPORTANT: Breadcrumb and dish ID determine the selected detail view. -->
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="Mainpage.html">Home</a>
+    <span aria-hidden="true">›</span>
+    <a href="Mainpage.html#popular">Menu</a>
+    <span aria-hidden="true">›</span>
+    <span id="detail-crumb" aria-current="page">Dish</span>
+  </nav>
+
+  <p id="dish-not-found" class="muted" hidden>Dish not found. <a href="Mainpage.html#popular">Browse the menu</a>.</p>
+  <div class="detail-wrap" id="dish-detail-content">
+    <div class="detail-img">
+      <img id="detail-image" src="" alt="">
+    </div>
+<!--  show all information name rate price descript btn ...--> 
+    <div class="detail-info">
+      <h1 id="detail-name">Dish</h1>
+      <p class="rating" id="detail-rating" aria-live="polite">No reviews yet</p>
+      <p class="big-price" id="detail-price"></p>
+      <p class="discount-note" id="detail-discount" hidden></p>
+      <p class="muted desc-short" id="detail-description"></p>
+
+      <p class="label">Quantity:</p>
+      <div class="qty-box">
+        <button id="qty-minus">−</button>
+        <span id="qty-value">1</span>
+        <button id="qty-plus">+</button>
+      </div>
+
+      <div class="action-btns">
+        <button id="add-to-cart" class="btn"
+          data-id="" data-name="" data-price="" data-img="">🛒 Add to Cart</button>
+        <button id="detail-favorite" class="btn btn-outline favorite-detail" type="button" data-favorite
+          aria-label="Add to favorites" aria-pressed="false">♡ Favorite</button>
+        <button id="buy-now" class="btn btn-outline">⚡ Buy Now</button>
+      </div>
+
+      <div class="perks">
+        <span>🚚 Free Delivery<br><small class="muted">On orders over $15</small></span>
+        <span>🌿 Fresh &amp; Healthy<br><small class="muted">100% Fresh</small></span>
+        <span>🔒 Secure Payment<br><small class="muted">Your data is safe</small></span>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Dish information">
+        <button class="tab active" id="tab-description" type="button" role="tab" aria-selected="true" aria-controls="detail-tab-body" data-detail-tab="description">Description</button>
+        <button class="tab" id="tab-reviews" type="button" role="tab" aria-selected="false" aria-controls="detail-tab-body" data-detail-tab="reviews">Reviews</button>
+        <button class="tab" id="tab-nutrition" type="button" role="tab" aria-selected="false" aria-controls="detail-tab-body" data-detail-tab="nutrition">Nutrition Info</button>
+      </div>
+      <div class="tab-body" id="detail-tab-body" role="tabpanel" tabindex="0" aria-labelledby="tab-description"></div>
+    </div>
+  </div>
+
+</div>
+<footer class="detail-footer">
+  <div class="detail-footer-main">
+    <a href="Mainpage.html" class="detail-footer-brand">Yummy <span>KH</span></a>
+    <p>Fresh flavors and favorite dishes, made for sharing.</p>
+    <nav class="detail-footer-links" aria-label="Footer navigation">
+      <a href="Mainpage.html">Home</a>
+      <a href="Mainpage.html#popular">Menu</a>
+      <a href="Favoritepage.html">Favorites</a>
+    </nav>
+  </div>
+  <p class="detail-footer-copy">© 2026 Yummy KH. All rights reserved.</p>
+</footer>
+<script src="../../javascript/main.js"></script>
+<script src="../../javascript/cart.js"></script>
+</body>
+</html>

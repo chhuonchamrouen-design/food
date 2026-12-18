@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Your Order</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Orderpage.css">
+</head>
+<body>
+
+<!-- IMPORTANT: Shared navigation and badges stay consistent with the rest of the store. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- IMPORTANT: This card displays the status of the latest active order. -->
+  <section class="card status">
+    <div class="check">✓</div>
+    <h2 id="current-order-heading">Order received!</h2>
+    <p class="muted">Order <strong id="order-id">#TH000000</strong></p>
+    <p class="muted" id="current-order-message">Your order is being prepared.</p>
+
+    <div class="progress">
+      <div class="p-step done"><span>✓</span>Placed</div>
+      <div class="p-step active"><span>2</span>Preparing</div>
+      <div class="p-step"><span>3</span>Ready</div>
+      <div class="p-step"><span>🛵</span>Delivered</div>
+    </div>
+
+    <div class="status-btns">
+      <a href="Mainpage.html" class="btn btn-outline">Back to Home</a>
+    </div>
+  </section>
+
+  <!-- IMPORTANT: History filters and rows are rendered from saved local order data. -->
+  <section class="history">
+    <div class="history-head">
+      <h2>Order History</h2>
+      <div class="tabs">
+        <button class="tab active" data-filter="All">All</button>
+        <button class="tab" data-filter="Completed">Completed</button>
+        <button class="tab" data-filter="Processing">Processing</button>
+      </div>
+    </div>
+
+    <p class="order-history-error" id="order-history-error" role="alert" aria-live="polite"></p>
+    <div id="history-list"></div>
+  </section>
+
+</div>
+
+<footer><p>Yummy KH · Menu · About · Blog · Contact</p></footer>
+
+<script src="../../javascript/main.js"></script>
+<script>
+  const ORDERS_KEY = "tastehub_orders";
+  const historyList = document.getElementById("history-list");
+  const historyError = document.getElementById("order-history-error");
+  let orders = [];
+  let currentFilter = "All";
+
+  function getSavedOrders() {
+    const saved = localStorage.getItem(ORDERS_KEY);
+    if (!saved) return [];
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) throw new Error("Saved order history is not a list.");
+    const activeOrders = parsed.filter(order => order && order.status !== "Cancelled");
+    if (activeOrders.length !== parsed.length) {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(activeOrders));
+    }
+    return activeOrders;
+  }
+
+  function updateCurrentOrder(lastOrder) {
+    if (!lastOrder || !lastOrder.id) return;
+    document.getElementById("order-id").textContent = lastOrder.id;
+    if (lastOrder.status === "Cancelled") {
+      const statusCard = document.querySelector(".status");
+      statusCard.classList.add("is-cancelled");
+      statusCard.querySelector(".check").textContent = "×";
+      document.getElementById("current-order-heading").textContent = "Order cancelled";
+      document.getElementById("current-order-message").textContent = "This order has been cancelled.";
+    } else if (lastOrder.updatedAt) {
+      document.getElementById("current-order-heading").textContent = "Order updated!";
+      document.getElementById("current-order-message").textContent =
+        "Matching dishes were added to your existing order.";
+    }
+  }
+
+  function renderHistory() {
+    historyList.replaceChildren();
+    const filteredOrders = orders.filter(order =>
+      currentFilter === "All" || (order.status || "Processing") === currentFilter
+    );
+    if (!filteredOrders.length) {
+      const emptyMessage = document.createElement("p");
+      emptyMessage.className = "muted";
+      emptyMessage.textContent = "No orders found.";
+      historyList.append(emptyMessage);
+      return;
+    }
+
+    filteredOrders.forEach(order => {
+      const status = ["Processing", "Completed", "Cancelled"].includes(order.status)
+        ? order.status
+        : "Processing";
+      const row = document.createElement("article");
+      row.className = "card order-row";
+
+      const image = document.createElement("img");
+      const firstItem = Array.isArray(order.items) ? order.items[0] : null;
+      if (firstItem && typeof firstItem.img === "string") image.src = firstItem.img;
+      image.alt = "";
+      row.append(image);
+
+      const info = document.createElement("div");
+      info.className = "order-info";
+      const orderId = document.createElement("strong");
+      orderId.textContent = order.id || "Order";
+      const items = document.createElement("p");
+      items.className = "muted";
+      items.textContent = Array.isArray(order.items)
+        ? order.items.map(item => `${item.name || "Item"} × ${Number(item.qty) || 1}`).join(", ")
+        : "Order items";
+      const date = document.createElement("p");
+      date.className = "muted";
+      const orderDate = new Date(order.updatedAt || order.date);
+      date.textContent = Number.isNaN(orderDate.getTime()) ? "" : orderDate.toLocaleString();
+      const paymentMethod = document.createElement("p");
+      paymentMethod.className = "muted";
+      paymentMethod.textContent = order.paymentMethod === "aba" ? "ABA Pay" :
+        order.paymentMethod === "cod" ? "Cash on Delivery" : "Payment method unavailable";
+      info.append(orderId, items, date, paymentMethod);
+      row.append(info);
+
+      const actions = document.createElement("div");
+      actions.className = "order-right";
+      const statusLabel = document.createElement("span");
+      statusLabel.className = `chip chip-${status.toLowerCase()}`;
+      statusLabel.textContent = status;
+      const total = document.createElement("strong");
+      const amount = Number(order.total);
+      total.textContent = `$${(Number.isFinite(amount) ? amount : 0).toFixed(2)}`;
+      actions.append(statusLabel, total);
+      if (status === "Processing") {
+        const cancelButton = document.createElement("button");
+        cancelButton.className = "btn btn-outline cancel-order";
+        cancelButton.type = "button";
+        cancelButton.textContent = "Cancel order";
+        cancelButton.setAttribute("aria-label", `Cancel order ${order.id || ""}`);
+        cancelButton.addEventListener("click", () => cancelOrder(order.id));
+        actions.append(cancelButton);
+      }
+      row.append(actions);
+      historyList.append(row);
+    });
+  }
+
+  function cancelOrder(orderId) {
+    if (!orderId || !window.confirm(`Cancel order ${orderId}?`)) return;
+    const updatedOrders = orders.filter(order => order.id !== orderId);
+    try {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(updatedOrders));
+      orders = updatedOrders;
+      const lastOrder = JSON.parse(localStorage.getItem("tastehub_last_order") || "null");
+      if (lastOrder && lastOrder.id === orderId) {
+        updateCurrentOrder({ ...lastOrder, status: "Cancelled" });
+        localStorage.removeItem("tastehub_last_order");
+      }
+      historyError.textContent = "";
+      renderHistory();
+    } catch (error) {
+      console.error("Could not cancel the order:", error);
+      historyError.textContent = "The order could not be cancelled. Please try again.";
+    }
+  }
+
+  try {
+    orders = getSavedOrders();
+    const lastOrder = JSON.parse(localStorage.getItem("tastehub_last_order") || "null");
+    if (lastOrder && lastOrder.status === "Cancelled") {
+      localStorage.removeItem("tastehub_last_order");
+    } else {
+      updateCurrentOrder(lastOrder);
+    }
+  } catch (error) {
+    console.error("Could not load order history:", error);
+    historyError.textContent = "Order history could not be loaded.";
+  }
+
+  document.querySelectorAll(".history .tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".history .tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      currentFilter = tab.dataset.filter;
+      renderHistory();
+    });
+  });
+
+  renderHistory();
+</script>
+</body>
+</html>

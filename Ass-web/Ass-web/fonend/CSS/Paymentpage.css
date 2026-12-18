@@ -1,0 +1,40 @@
+.pay-layout { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: start; }
+.pay-main h2 { margin-bottom: 16px; }
+.steps { display: flex; gap: 30px; margin-bottom: 22px; font-size: .85rem; color: var(--muted); }
+.step { display: flex; align-items: center; gap: 8px; }
+.step span {
+  width: 26px; height: 26px; border-radius: 50%; background: #eee;
+  display: grid; place-items: center; font-weight: 600;
+}
+.step.active { color: var(--dark); font-weight: 600; }
+.step.active span, .step.done span { background: var(--orange); color: #fff; }
+
+.methods { padding: 10px; margin-bottom: 18px; }
+.method {
+  display: flex; align-items: center; gap: 12px; padding: 14px;
+  border-radius: 10px; cursor: pointer; border: 1px solid transparent;
+}
+.method.active { background: #fff8f3; border-color: var(--orange); }
+.brands { margin-left: auto; font-size: .75rem; color: var(--muted); }
+
+.aba-qr {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.aba-qr[hidden] { display: none; }
+.aba-qr-image { display: block; width: min(100%, 440px); height: auto; }
+
+.secure { text-align: center; margin: 10px 0 20px; }
+.payment-error { min-height: 1.4em; margin: 8px 0; color: #b42318; font-size: .9rem; }
+.pay-btns { display: flex; gap: 12px; }
+.pay-btns .btn { flex: 1; }
+
+.summary { padding: 20px; position: sticky; top: 90px; }
+.summary h4 { margin-bottom: 14px; }
+.mini-item { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; font-size: .9rem; }
+.mini-item img { width: 50px; height: 45px; border-radius: 8px; object-fit: cover; }
+.totals p { display: flex; justify-content: space-between; margin: 10px 0; color: #444; }
+.totals .grand { font-weight: 700; color: var(--dark); border-top: 1px solid #eee; padding-top: 10px; }
+
+@media (max-width: 800px) { .pay-layout { grid-template-columns: 1fr; } }

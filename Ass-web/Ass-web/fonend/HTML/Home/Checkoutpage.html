@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yummy KH - Checkout</title>
+  <link rel="stylesheet" href="../../CSS/common.css">
+  <link rel="stylesheet" href="../../CSS/Checkoutpage.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body class="checkout-page">
+<!-- IMPORTANT: Checkout navigation keeps cart and account access available. -->
+<nav class="navbar">
+  <a href="Mainpage.html" class="logo">Yummy <span>KH</span></a>
+  <div class="nav-links">
+    <a href="Mainpage.html">Home</a>
+    <a href="Mainpage.html#popular">Menu</a>
+    <a href="Mainpage.html#offers">Offers</a>
+  </div>
+  <div class="nav-icons">
+    <a class="favorite-link" href="Favoritepage.html" aria-label="View favorite dishes">♡<span class="badge favorite-badge" id="favorite-count" hidden>0</span></a>
+    <a href="Cartpage.html" class="cart-link">🛒<span class="badge">0</span></a>
+    <a class="avatar" href="Profilepage.html" aria-label="View profile" title="Profile">👤</a>
+  </div>
+</nav>
+
+<div class="container checkout-layout">
+  <div class="checkout-main">
+    <!-- IMPORTANT: Delivery address, time, and notes must be saved before payment. -->
+    <h2>Checkout</h2>
+    <div class="steps">
+      <div class="step active"><span>1</span>Delivery</div>
+      <div class="step"><span>2</span>Payment</div>
+      <div class="step"><span>3</span>Review</div>
+    </div>
+    <div class="card block">
+      <div class="block-head">
+        <h4>Delivery Address</h4>
+        <span class="address-label">HOME</span>
+      </div>
+      <label class="address-input-label" for="delivery-address">Delivery address</label>
+      <div class="address-lookup">
+        <input id="delivery-address" type="text" value="#123, Street 271, Phnom Penh, Cambodia" autocomplete="street-address">
+        <div class="address-actions">
+          <button class="btn" type="button" id="show-address-map">Show on map</button>
+          <button class="btn btn-outline" type="button" id="toggle-live-location" aria-pressed="false">Use my live location</button>
+        </div>
+      </div>
+      <p class="map-disclosure">Address searches and selected map points are sent to OpenStreetMap for lookup. Live location starts only after you choose it and allow browser access; Yummy KH does not save it. OpenStreetMap receives requests for the map area shown.</p>
+      <div id="delivery-map" class="delivery-map" role="region" aria-label="Delivery address map"></div>
+      <p id="map-status" class="map-status" role="status" aria-live="polite">Search an address, click a point on the map to look up its delivery address, or choose Use my live location.</p>
+    </div>
+
+    <div class="card block">
+      <h4>Delivery Time</h4>
+      <div class="time-options">
+        <label class="time-option"><input type="radio" name="time" value="ASAP" checked> ASAP <small class="muted">(30-45 min)</small></label>
+        <label class="time-option"><input type="radio" name="time" value="Later Today"> Later Today <small class="muted">(1-2 PM)</small></label>
+        <label class="time-option"><input type="radio" name="time" value="Tomorrow"> Tomorrow</label>
+      </div>
+    </div>
+
+    <div class="card block">
+      <h4>Order Notes <span class="muted">(Optional)</span></h4>
+      <textarea id="order-notes" placeholder="e.g. Leave at the door..."></textarea>
+    </div>
+
+    <p class="checkout-error" id="checkout-error" role="alert" aria-live="polite"></p>
+    <button class="btn btn-block" id="continue-to-payment" type="button">Continue to Payment →</button>
+  </div>
+
+  <aside class="card summary">
+    <h4>Order Summary</h4>
+    <div id="summary-items"></div>
+    <div class="totals">
+      <p><span>Subtotal</span><span id="subtotal">$0.00</span></p>
+      <p id="discount-row" hidden><span>Dish discount</span><span id="discount-total">-$0.00</span></p>
+      <p><span>Delivery Fee</span><span id="delivery">$0.00</span></p>
+      <p class="grand"><span>Total</span><span id="total">$0.00</span></p>
+    </div>
+  </aside>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer-content">
+    <div class="site-footer-brand">
+      <a href="Mainpage.html">Yummy <span>KH</span></a>
+      <p>Fresh ingredients. Delicious flavors. Delivered with love.</p>
+    </div>
+    <nav class="site-footer-links" aria-label="Footer navigation">
+      <a href="Mainpage.html">Home</a>
+      <a href="Mainpage.html#popular">Menu</a>
+      <a href="Mainpage.html#offers">Offers</a>
+    </nav>
+  </div>
+  <p class="site-footer-bottom">&copy; Yummy KH. All rights reserved.</p>
+</footer>
+<script src="../../javascript/main.js"></script>
+<script src="../../javascript/cart.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../../javascript/checkout.js"></script>
+</body>
+</html>

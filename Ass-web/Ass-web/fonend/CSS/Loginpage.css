@@ -1,0 +1,337 @@
+/* Split the sign-in screen into a food-photo panel and an account form panel. */
+.login-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(420px, .95fr);
+  min-height: 100vh;
+  background: #fff;
+}
+
+/* Dark overlays keep the text readable over the featured food image. */
+.login-art {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(32px, 5vw, 72px);
+  color: #fff;
+  background-color: #211b17;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 18, 15, .38) 0%,
+      rgba(20, 18, 15, .24) 34%,
+      rgba(20, 18, 15, .66) 72%,
+      rgba(20, 18, 15, .8) 100%
+    ),
+    url("../../asset/khmerpic/khmerpic/beffloklak.jpg") center 52% / cover no-repeat;
+}
+
+/* Brand and copy styles for the promotional side of the page. */
+.art-brand {
+  width: fit-content;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.art-brand span { color: #ff9557; }
+
+.art-content {
+  width: min(100%, 560px);
+  margin: auto 0;
+  padding: 48px 0;
+}
+
+.art-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #f5e5d9;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.art-kicker span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff9557;
+  box-shadow: 0 0 16px rgba(255, 149, 87, .8);
+}
+.art-content h1 {
+  font-size: clamp(3rem, 5.3vw, 5.3rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+}
+.art-content h1 span { color: #ff9557; }
+.art-description {
+  max-width: 390px;
+  margin-top: 24px;
+  color: rgba(255,255,255,.78);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+.art-footer {
+  color: rgba(255,255,255,.68);
+  font-size: .9rem;
+}
+
+/* Center the sign-in form vertically and soften the otherwise white background. */
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 38px clamp(28px, 6vw, 88px);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(242, 107, 29, .07), transparent 28%),
+    #fff;
+}
+
+.back-home {
+  align-self: flex-end;
+  color: #666;
+  font-size: .9rem;
+  transition: color .2s;
+}
+
+.back-home:hover { color: var(--orange); }
+
+.login-box {
+  width: min(100%, 420px);
+  margin: auto 0;
+  padding: 30px 0;
+}
+
+.auth-kicker {
+  margin-bottom: 10px;
+  color: var(--orange);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.login-box h2 {
+  color: #171717;
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  letter-spacing: -.04em;
+}
+
+.auth-subtitle {
+  margin-top: 8px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Login/register tabs use a two-column segmented-control layout. */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 30px 0 25px;
+  padding: 5px;
+  border: 0;
+  border-radius: 12px;
+  background: #f3f4f6;
+}
+
+.tab {
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #737373;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s, box-shadow .2s;
+}
+
+.tab.active {
+  background: #fff;
+  color: #1d1d1d;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+}
+
+/* Labels and input rows share spacing and a visible focus treatment. */
+.auth-label {
+  display: block;
+  margin: 15px 0 8px;
+  color: #343434;
+  font-size: .87rem;
+  font-weight: 600;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 15px;
+  border: 1px solid #e2e4e8;
+  border-radius: 11px;
+  background: #fff;
+  color: #9a9a9a;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(242, 107, 29, .12);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #1d1d1d;
+  font: inherit;
+  font-size: .94rem;
+}
+.field input::placeholder { color: #a7a7a7; }
+
+.eye {
+  padding: 5px;
+  border: 0;
+  background: transparent;
+  color: #777;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.credential-hint {
+  margin-top: 8px;
+  color: #777;
+  font-size: .76rem;
+  line-height: 1.45;
+}
+
+.name-field[hidden] { display: none; }
+
+/* Primary action uses the site's orange accent and a stronger hover shadow. */
+#submit-btn {
+  min-height: 50px;
+  margin-top: 5px;
+  box-shadow: 0 8px 18px rgba(242, 107, 29, .2);
+}
+
+#submit-btn:hover { box-shadow: 0 10px 22px rgba(242, 107, 29, .28); }
+
+/* Provider options are circular buttons; the Google container also fits Google's iframe. */
+.social-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0 16px;
+  color: #8b8b8b;
+  font-size: .82rem;
+  white-space: nowrap;
+}
+.social-divider::before, .social-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e8e8e8;
+}
+
+.social-providers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+#google-button-container {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+}
+
+#google-button-container iframe { max-width: 100%; }
+
+.provider-button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e2e4e8;
+  border-radius: 50%;
+  background: #fff;
+  color: #292929;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+
+.provider-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #c8c8c8;
+  background: #f9f9f9;
+}
+
+.provider-button:disabled { cursor: not-allowed; opacity: .48; }
+.facebook-provider { color: #1877f2; font-family: Arial, sans-serif; font-size: 1.45rem; }
+.github-provider { font-size: .8rem; letter-spacing: -.05em; }
+.provider-hint { margin-top: 12px; color: #888; font-size: .76rem; line-height: 1.5; text-align: center; }
+
+.google-fallback {
+  background: conic-gradient(from -45deg, #4285f4 0 25%, #34a853 25% 50%, #fbbc05 50% 75%, #ea4335 75%);
+  border: 0;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 1.35rem;
+}
+
+.google-fallback:disabled { opacity: .62; }
+
+/* Keep validation feedback and the security note readable below the form. */
+.error {
+  min-height: 20px;
+  margin-top: 10px;
+  color: #c62828;
+  font-size: .85rem;
+}
+.auth-note {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #888;
+  font-size: .82rem;
+  text-align: center;
+}
+.auth-note span { color: var(--orange); }
+.login-page button:focus-visible, .login-page a:focus-visible {
+  outline: 3px solid rgba(242, 107, 29, .38);
+  outline-offset: 3px;
+}
+/* At tablet widths, give the form slightly more space while retaining both panels. */
+@media (max-width: 900px) {
+  .login-page { grid-template-columns: minmax(0, .9fr) minmax(390px, 1.1fr); }
+  .login-art { padding: 36px; }
+  .auth-panel { padding-right: 36px; padding-left: 36px; }
+}
+
+/* On phones, stack the panels and move the back link above the form. */
+@media (max-width: 700px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-art { min-height: 270px; padding: 24px 28px; }
+  .art-content { padding: 34px 0 24px; }
+  .art-content h1 { font-size: clamp(2.5rem, 11vw, 3.8rem); }
+  .art-description { margin-top: 14px; font-size: .93rem; }
+  .art-footer { display: none; }
+  .auth-panel { min-height: 560px; padding: 24px 28px 40px; }
+  .back-home { align-self: flex-start; }
+  .login-box { margin: 30px auto auto; padding: 0; }
+}
+
+/* Tighten horizontal padding on very narrow screens. */
+@media (max-width: 420px) {
+  .login-art { min-height: 240px; }
+  .auth-panel { padding-right: 20px; padding-left: 20px; }
+}

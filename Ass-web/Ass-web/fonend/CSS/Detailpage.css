@@ -1,0 +1,89 @@
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 20px; color: var(--muted); }
+.crumbs a { color: var(--orange); font-weight: 600; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--dark); font-weight: 600; }
+.detail-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.detail-wrap[hidden] { display: none; }
+.detail-img { position: relative; }
+.detail-img img { width: 100%; border-radius: var(--radius); }
+.discount {
+  position: absolute; top: 12px; left: 12px; background: var(--orange);
+  color: #fff; padding: 4px 10px; border-radius: 8px; font-size: .8rem; font-weight: 700;
+}
+.detail-info h1 { font-size: 1.8rem; margin-bottom: 6px; }
+.big-price { font-size: 1.6rem; font-weight: 700; margin: 10px 0; }
+.desc-short { margin-bottom: 18px; }
+.label { font-weight: 600; margin: 14px 0 8px; }
+
+.sizes { display: flex; gap: 10px; }
+.size-btn {
+  background: #fff; border: 1px solid #ddd; padding: 8px 18px; border-radius: 8px; cursor: pointer;
+}
+.size-btn.active { border: 2px solid var(--orange); color: var(--orange); font-weight: 600; }
+
+.qty-box { display: inline-flex; align-items: center; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+.qty-box button { background: #fff; border: none; width: 36px; height: 36px; font-size: 1.1rem; cursor: pointer; }
+.qty-box span { min-width: 40px; text-align: center; }
+.cart-row .qty-box span { min-width: 30px; }
+
+.action-btns { display: flex; gap: 12px; margin: 22px 0; }
+.action-btns .btn { flex: 1; }
+
+.perks {
+  display: flex; justify-content: space-between; text-align: center;
+  background: var(--light); border-radius: var(--radius); padding: 14px; font-size: .85rem;
+}
+
+.tabs { display: flex; gap: 20px; margin-top: 24px; border-bottom: 1px solid #eee; }
+.tab { background: none; border: none; padding: 10px 0; cursor: pointer; color: var(--muted); }
+.tab.active { color: var(--orange); border-bottom: 2px solid var(--orange); font-weight: 600; }
+.tab-body { padding: 16px 0; color: #444; line-height: 1.6; }
+.nutrition-note { margin-bottom: 12px; color: var(--muted); font-size: .85rem; }
+.nutrition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.nutrition-item {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 11px 12px; border: 1px solid #eee; border-radius: 10px;
+  background: #fff;
+}
+.nutrition-item dt { color: var(--muted); }
+.nutrition-item dd { font-weight: 700; text-align: right; }
+.review-list { display: grid; gap: 12px; margin-bottom: 20px; }
+.review-entry { padding: 12px; border: 1px solid #eee; border-radius: 10px; }
+.review-entry-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.review-entry-rating { color: #b94a0c; font-weight: 700; }
+.review-entry-date { color: var(--muted); font-size: .8rem; }
+.review-form { display: grid; gap: 8px; max-width: 520px; }
+.review-form label { margin-top: 6px; font-size: .9rem; font-weight: 600; }
+.review-form select, .review-form textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px;
+  font: inherit;
+}
+.review-form textarea { min-height: 100px; resize: vertical; }
+.review-form .btn { justify-self: start; margin-top: 6px; }
+.review-status { min-height: 1.4em; color: var(--muted); font-size: .82rem; }
+
+.detail-footer { margin-top: 48px; padding: 30px 5% 16px; }
+.detail-footer-main {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 18px; max-width: 1200px; margin: 0 auto 22px;
+}
+.detail-footer-brand { font-size: 1.25rem; font-weight: 800; }
+.detail-footer-brand span { color: var(--orange); }
+.detail-footer-main > p { color: #bbb; }
+.detail-footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.detail-footer-links a:hover { color: var(--orange); }
+.detail-footer-copy { padding-top: 14px; border-top: 1px solid #333; color: #aaa; text-align: center; }
+
+.also { margin: 40px 0 16px; }
+.also-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.also-item { display: flex; gap: 12px; padding: 10px; align-items: center; }
+.also-item img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; }
+
+@media (max-width: 800px) { .detail-wrap { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .detail-footer-main { align-items: flex-start; flex-direction: column; }
+  .detail-footer-links { gap: 14px; }
+  .nutrition-grid { grid-template-columns: 1fr; }
+  .tabs { gap: 14px; }
+  .tab { font-size: .85rem; }
+}
